@@ -16,7 +16,7 @@ entities/{domain}/
 │   ├── {d}.entity.ts             type {D}Entity + its behavior functions
 │   └── {name}.vo.ts              product value objects
 ├── types/                        read models, aggregates, summaries
-├── schema/{d}.form.schema.ts     form schema (projects using zod)
+├── schema/{d}.schema.ts          form schema (projects using zod)
 ├── constants/
 │   ├── {d}.query-key.const.ts    query keys (projects using React Query)
 │   ├── {d}.message.const.ts      i18n keys passed as data
@@ -97,7 +97,7 @@ Only values that have a validation rule and cross boundaries (form, API, domain)
 
 Plain types without validation of their own (their fields may use value object types): read models, aggregates, summaries. Query parameters for reads (`{D}ListParams`) live here too.
 
-## schema/{d}.form.schema.ts
+## schema/{d}.schema.ts
 
 In projects using zod, each entity has **one** form schema: the validation of every field a user can provide. A form schema is knowledge about the entity; the form UI that uses it belongs to features.
 
@@ -175,7 +175,7 @@ The public API is an explicit list of named exports; types use `export type`. Co
 ```ts
 export type { CreateUserPayload, UpdateUserPayload, UserEntity } from './domain/user.entity';
 export { canSuspend } from './domain/user.entity';
-export { userFormSchema, type UserFormValues } from './schema/user.form.schema';
+export { userFormSchema, type UserFormValues } from './schema/user.schema';
 export { USER_QUERY_KEYS } from './constants/user.query-key.const';
 export { USER_MESSAGES } from './constants/user.message.const';
 export { UserEmailTakenError, UserNotFoundError } from './errors/user.errors';

@@ -126,7 +126,7 @@ export class UserEmailTakenError extends ValidationError {}
 export class UserNotFoundError extends NotFoundError {}
 ```
 
-## schema/user.form.schema.ts
+## schema/user.schema.ts
 
 ```ts
 import { z } from 'zod';
@@ -307,6 +307,6 @@ export {
 } from './domain/user.entity';
 export { UserEmailTakenError, UserNotFoundError } from './errors/user.errors';
 export { UserAdapter } from './infrastructure/api/user.adapter';
-export { userFormSchema, type UserFormValues } from './schema/user.form.schema';
+export { userFormSchema, type UserFormValues } from './schema/user.schema';
 export type { UserListParams } from './types/user.types';
 ```
