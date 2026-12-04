@@ -70,10 +70,10 @@ This links `~/.claude/rules/git` to the clone, so a `git pull` updates it (`CLAU
 
 ## What the rules assume
 
-- **Frontend**: React with React Compiler, TanStack Query v5, react-hook-form and zod, Vitest. Layers `app → pages → widgets → features → entities → shared`, with the domain model in `entities`. HTTP goes through [arthron](https://lapidix.github.io/arthron/) 2.1 or later; data kept on the device goes through local adapters beside it.
+- **Frontend**: React with React Compiler, TanStack Query v5, react-hook-form and zod, Vitest. Layers `app → pages → widgets → features → entities → shared`, with the domain model in `entities`. HTTP goes through [arthron](https://lapidix.github.io/arthron/) 2.2 or later; data kept on the device goes through local adapters beside it.
 - **Web**: a SPA or Next.js, with Tailwind when the project styles with it.
 - **Native**: Expo SDK 57 with expo-router (routes in a root `app/`), React Native 0.71 or later, react-native-gesture-handler 2; React Native for Web 0.21 when the app also builds for web.
-- **NestJS**: modules split into `domain`, `application` and `adapters/{in,out}`; zod DTOs with nestjs-zod; Prisma 7, Drizzle 0.44.4 or later, or Mongoose; transactions through nestjs-cls; external APIs through arthron 2.1 or later; pino; Vitest with SWC.
+- **NestJS**: modules split into `domain`, `application` and `adapters/{in,out}`; zod DTOs with nestjs-zod; Prisma 7, Drizzle 0.44.4 or later, or Mongoose; transactions through nestjs-cls; external APIs through arthron 2.2 or later; pino; Vitest with SWC.
 - **Go**: the same module split under `internal/`; net/http with huma; sqlc, pgx and goose, or the MongoDB driver; caarlos0/env; slog; testify; golangci-lint.
 - **Go daemons**: one `Run(ctx)` per job under an errgroup in `internal/app`; gRPC with `grpc.NewClient`, TLS and heartbeats; a protobuf contract generated with buf from `tools/go.mod`; caarlos0/env; slog on stderr; goleak and bufconn in tests; static binaries released with checksums.
 - **Both servers** follow one HTTP contract (`rules/api/contract.md`): every response carries `result`, `message`, `timestamp`, `requestId` and `errorCode`; a create answers 201 with `{ id }`; a domain error's kind decides the status.
