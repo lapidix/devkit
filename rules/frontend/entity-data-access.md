@@ -113,8 +113,9 @@ export const apiErrors = createPlugin({
 
 What the client guarantees:
 
-- **Path values stay in their segment.** `http.get(URLS.detail, { pathParams: { id } })` encodes each value into its own segment; a missing or unused key, `""`, `.` or `..` is a `TypeError` before anything is sent.
-- **A forgotten `pathParams` is caught by the adapter test.** arthron does not type `pathParams`, and a call without it sends the braces as written (`/users/{id}`), so the test of each method whose template has a placeholder checks the URL it sends.
+- **Path values stay in their segment.** `http.get(URLS.detail, { pathParams: { id } })` encodes each value into its own segment; a missing or unused key, `""`, `.` or `..` is a `TypeError` before anything is sent. From arthron 2.2, so is a value that is not an id: `undefined`, `null`, an object, `NaN` or `Infinity`.
+- **A wrong key fails the type check.** From arthron 2.2, a literal path's `pathParams` names exactly its placeholders: a missing, misspelt or extra key is a type error. `URLS` is `as const` so each path stays a literal; a path typed `string` is not checked.
+- **A forgotten `pathParams` is caught by the adapter test.** A call without `pathParams` still compiles and sends the braces as written (`/users/{id}`), so the test of each method whose template has a placeholder checks the URL it sends.
 - **Query params**: `{ queryParams }` drops `null` and `undefined`, repeats array keys and rejects nested objects. Query strings are always built this way, never concatenated into the path.
 
 Why: an id or name containing `/`, `?` or `#` otherwise calls a different endpoint or truncates the request.
