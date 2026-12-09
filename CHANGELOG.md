@@ -6,7 +6,7 @@ What changed for projects that use these rules and skills, newest first. Every c
 
 ### Added
 
-- Rules `typescript/testing.md` and `go/testing.md`: what a test proves. A test drives a decision with an input and checks the result that depends on it. Not tested: an initial, default or constant value read with no action, a value planted in a fake and read back, an expected value copied from the code. A call is asserted only when it is a command. TypeScript tests use exact matchers, never `toBeDefined`, `toBeTruthy`, `toBeFalsy`, `not.toBeUndefined` or snapshots. `frontend/testing.md`, `server/testing.md`, `go-server/testing.md` and `go-daemon/testing.md` cite them.
+- Rules `typescript/testing.md` and `go/testing.md`: what a test proves. A test drives a decision with an input and checks the result that depends on it. Not tested: an initial, default or constant value read with no action, a value planted in a fake and read back, an expected value copied from the code. A call is asserted only when it is a command or an adapter's request. TypeScript tests use exact matchers, never `toBeDefined`, `toBeTruthy`, `toBeFalsy`, `not.toBeUndefined` or snapshots. `frontend/testing.md`, `server/testing.md`, `go-server/testing.md` and `go-daemon/testing.md` cite them.
 
 ### Changed
 

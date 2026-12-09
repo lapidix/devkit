@@ -79,7 +79,7 @@ ISO 24495-1 sets no numbers. The limits here are devkit's.
 
 ## Checks
 
-`scripts/check-pr.sh`, installed by the `setting-up-pr-checks` skill, checks the template headers, the section contents and limits, the backtick references, the size, the comment rules in `rules/go/conventions.md`, `rules/typescript/conventions.md` and `rules/database/conventions.md`, and the assertions in `rules/typescript/testing.md` and `rules/frontend/testing.md`. Size and sentence length only warn; every other violation blocks. `.github/pr-checks.env` changes the numbers. Passing the check does not mean the text conforms to ISO 24495: the standard judges whether readers can use the text, which a script cannot measure.
+`scripts/check-pr.sh`, installed by the `setting-up-pr-checks` skill, checks the template headers, the section contents and limits, the backtick references and the size. It also checks the comment rules in `rules/go/conventions.md`, `rules/typescript/conventions.md` and `rules/database/conventions.md`, and the assertions in `rules/typescript/testing.md` and `rules/frontend/testing.md`. Size and sentence length only warn; every other violation blocks. `.github/pr-checks.env` changes the numbers. Passing the check does not mean the text conforms to ISO 24495: the standard judges whether readers can use the text, which a script cannot measure.
 
 ## Creating the PR
 

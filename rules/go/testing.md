@@ -37,7 +37,7 @@ t.Run("changes nothing for a user who already withdrew", func(t *testing.T) {
 
 ## Calls
 
-A fake records a call only when the call is the outcome: a command sent to another system, such as `Save`, `RevokeAll` or `Send`, checked through `users.saved`. A lookup is never counted; the result built from what it returned is checked.
+A fake records a call only when the call is the outcome: a command sent to another system, such as `Save`, `RevokeAll` or `Send`. The test checks it through `users.saved`. A lookup is never counted; the result built from what it returned is checked.
 
 Why: counting lookups repeats the code line by line, and the test breaks when the code reads the same data another way.
 

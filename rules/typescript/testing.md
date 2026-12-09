@@ -24,7 +24,7 @@ These prove nothing and are not written:
   });
   ```
 
-- **A value planted in a fake and read back.** The fake resolves `{ remainingSeats: 0 }` and the test checks that the use case returned `{ remainingSeats: 0 }`: it tests the fake.
+- **A value planted in a fake and read back.** The fake resolves `{ remainingSeats: 0 }` and the use case returns it unchanged: it only forwarded the value, so the test checks the fake. A value the code converts on the way, such as a DTO mapped to an entity, is a decision and is checked.
 - **An expected value taken from the code under test.** `expect(toLabel(status)).toBe(STATUS_LABELS[status])` passes whatever `STATUS_LABELS` holds. The expected value is written out: `toBe('Suspended')`.
 
 A test of the decision gives an input that changes the result:
@@ -39,13 +39,13 @@ it('rejects a user when the organization has no seats left', async () => {
 
 ## Calls
 
-A call is asserted only when the call is the outcome: a command sent to another system, such as `revokeAll`, `save` or `send`. A query's call is never asserted; the result built from what it returned is.
+A call is asserted only when the call is the outcome: a command sent to another system, such as `revokeAll`, `save` or `send`. A query's call is not asserted; the result built from what it returned is. The exception is an adapter, whose request is its outcome: its test checks the URL each method sends (`rules/frontend/testing.md`).
 
 Why: asserting that a query ran repeats the code line by line, and the test breaks when the code reads the same data another way.
 
 ## Assertions
 
-- An assertion names the exact value: `toBe`, `toEqual`, `toStrictEqual`, `rejects.toThrow(ErrorClass)`.
+- An assertion names the exact value: `toBe`, `toEqual`, `toStrictEqual`, `rejects.toThrow(ErrorClass)`. `toMatchObject` names the fields this test decides, with their exact values, and leaves the rest to other tests.
 - `toBeDefined`, `toBeTruthy`, `toBeFalsy` and `not.toBeUndefined` are not used. Each passes for many wrong values: `toBeTruthy` passes for `'false'`, `1` and `{}`.
 - No snapshots: `toMatchSnapshot`, `toMatchInlineSnapshot`, `toMatchFileSnapshot`, `toThrowErrorMatchingSnapshot` and `toThrowErrorMatchingInlineSnapshot`. A snapshot records whatever the code returns, and `vitest -u` accepts a bug as the new expected value.
 

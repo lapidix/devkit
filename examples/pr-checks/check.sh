@@ -763,7 +763,7 @@ case_tests_rename()       { block_base; printf 'it("a", () => {\n  expect(f()).t
   expect 0 --base main </dev/null
 }
 case_tests_comment_ignored() { repo_init
-  printf '// toBeTruthy() hides bugs\n/**\n * not toMatchSnapshot() either\n */\nit("a", () => {})\n' | put src/a.test.ts; commit t
+  printf '// expect(x).toBeTruthy() hides bugs\n/**\n * expect(x).toMatchSnapshot() either\n */\nit("a", () => {})\n' | put src/a.test.ts; commit t
   expect 0 --base main </dev/null
 }
 case_tests_not_test_file() { repo_init; printf 'export const ok = expect(f()).toBeTruthy()\n' | put src/a.ts; commit t

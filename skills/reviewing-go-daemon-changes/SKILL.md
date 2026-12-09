@@ -22,7 +22,7 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    `--relative` keeps the paths relative to the daemon's folder in a monorepo. When the user names files or a folder instead, use those. Done when every file in the four lists has its rule files listed.
 
 2. **Tools.** Record each command and its result; a check that cannot run goes in the report with the reason.
-   - `make lint`, which runs as the platform the daemon ships for (`GOOS=linux`). golangci-lint already covers formatting, imports, `%v` wrapping, logging calls, contexts stored in structs and interface returns, so the greps below skip those.
+   - `make lint`, which runs as the platform the daemon ships for (`GOOS=linux`). golangci-lint already covers formatting, imports, `%v` wrapping, logging calls, contexts stored in structs, interface returns and testify assertions (testifylint), so the greps below skip those.
    - `make test`, with `-race -shuffle=on`; goleak fails a package that leaves a goroutine behind. List the tests that were skipped (`go test -v ./... 2>&1 | grep -- '--- SKIP'`) and report them under "not checked".
    - `make generate` then `git diff --exit-code`, and `go mod tidy` then `git diff --exit-code` (and the same in `tools/`). Run them on a clean tree and restore it afterwards (`git checkout -- .`).
    - When `PROTO_FILES` is not empty: `go tool -modfile=tools/go.mod buf breaking --against ".git#branch=$BASE"`. A breaking change in a minor release is a finding (`rules/go-daemon/contract.md`).
