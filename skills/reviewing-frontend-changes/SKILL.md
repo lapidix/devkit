@@ -34,7 +34,7 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    g 'use(Suspense)?Query\(\{|useMutation\(\{|queryKey: \[' '\.tsx?$'     # inline React Query options or keys (react-query.md)
    g '\.reset\(' 'use[A-Z][A-Za-z]*Form\.ts$'                             # reset in a form hook; check it is not in an effect (forms-rhf-zod.md)
    g 'disabled=\{[^}]*isDirty' '\.tsx$'                                   # submit disabled on an unchanged form (forms-rhf-zod.md)
-   g "\.(min|max|length|regex|email|url)\([^)]*, *['\"]" '\.form\.schema\.ts$'   # literal message instead of {D}_MESSAGES (i18n.md)
+   g "\.(min|max|length|regex|email|url)\([^)]*, *['\"]" 'entities/[^/]+/schema/[^/]+\.schema\.ts$'   # literal message instead of {D}_MESSAGES (i18n.md)
    g "(message|successMessage): *['\"]" '\.mutations\.ts$|use[A-Z][A-Za-z]*\.ts$' # literal key passed as data (i18n.md)
    g "\bt\( *['\"][^'\"]+['\"] *, *['\"]" '\.tsx?$'                        # inline fallback text (i18n.md)
    g '\b(text|bg|border|ring|fill|stroke)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b' '\.tsx$'   # raw palette (styling.md)
