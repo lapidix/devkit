@@ -2,6 +2,13 @@
 
 What changed for projects that use these rules and skills, newest first. Every commit on `main` is a release (README, "Install"); this file lists the ones that change what a rule or skill asks of a project.
 
+## 2026-12-04
+
+### Changed
+
+- arthron 2.2 or later, up from 2.1, in `frontend/entity-data-access.md`, `server/adapters.md`, `scaffolding-entity-slices`, `reviewing-frontend-changes`, `reviewing-server-changes` and the README. `scaffolding-entity-slices` stops on a project still on 2.1. On 2.2, a path built from a type parameter (`` `/${R}/{id}` ``) no longer compiles; pass it `as string`.
+- `frontend/entity-data-access.md`: a missing, misspelt or extra `pathParams` key on a literal path is a type error, and a path value that is not an id (`undefined`, `null`, an object, `NaN`, `Infinity`) is a `TypeError` before sending. The rule used to say arthron does not type `pathParams`. `URLS` stays `as const` so the paths are literals the check can read. The adapter test still checks each URL, because a call with no `pathParams` compiles and sends the braces. The frontend example builds against arthron 2.2.0.
+
 ## 2026-12-03
 
 ### Changed
