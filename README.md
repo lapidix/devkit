@@ -88,6 +88,7 @@ This links `~/.claude/rules/git` to the clone, so a `git pull` updates it (`CLAU
 | `git/commit.md` | Commit message format, the 13 types, no AI attribution |
 | `git/pull-request.md` | Issue first, branch, title, body template and section limits, backtick references, size, plain language, the PR check, `--body-file`, merge method |
 | `typescript/conventions.md` | tsconfig strictness, names of exported values, interface or type, comments, file names |
+| `typescript/testing.md` | What a test proves: a decision driven by an input, no constant or read-back checks, calls asserted only for commands, exact matchers, no snapshots |
 | `monorepo/workspace.md` | apps and packages, package names, dependencies and catalogs, shared config, scripts, pinned versions |
 | `monorepo/env.md` | Env per app, when a root env is allowed, CI secrets |
 | `monorepo/tooling.md` | turbo, Biome, dependency-cruiser, git hooks, knip |
@@ -140,6 +141,7 @@ This links `~/.claude/rules/git` to the clone, so a `git pull` updates it (`CLAU
 | `database/mongo-go-driver.md` | MongoDB Go driver v2: session transactions carried in ctx (and rerun), `bson` tags, `$currentDate`, duplicate-key checks, golang-migrate |
 | `go/conventions.md` | gofmt and gci, golangci-lint config, file, package and identifier names, interfaces, constructors and receivers, errors (wrapping, where they are made, nil rules), comments |
 | `go/concurrency.md` | context (first argument, never stored, deadlines), goroutine owners and errgroup, lifecycle and shutdown order |
+| `go/testing.md` | What a test proves: a decision driven by an input, no constant or read-back checks, lookups never counted, the testify forms testifylint enforces |
 | `go/tooling.md` | Makefile, Go version and `tools/go.mod`, version injection, distroless images, CI steps (govulncheck included) |
 | `go-server/architecture.md` | Domain-first `internal/` layout, package names and aliases, dependency direction, the U-shaped request flow, module public APIs and wiring in `internal/app` |
 | `go-server/domain.md` | Aggregates with hidden fields (Register, Restore, Snapshot), value objects, value lists, repository ports, `domainerr`, which layer creates an error, `ids` and `page` |

@@ -15,6 +15,7 @@ paths:
 - Vitest. Nest's decorator metadata needs the SWC plugin (`rules/server/nestjs.md`).
 - A test sits beside its source: `withdraw.usecase.ts` and `withdraw.usecase.test.ts`.
 - Test names are English sentences that state the behavior that must hold: `it('rejects withdrawing a user who already withdrew')`.
+- What each test must prove, and which assertions it uses, is in `rules/typescript/testing.md`.
 - Fakes go in through constructors (`new WithdrawUserUseCase(users, accessRevoker, transaction)`) and are typed with `satisfies`, never `as unknown as`. A port is an abstract class, so `satisfies UserRepository` fits. A concrete class, such as another module's use case faked in an adapter test, has private members, so pick its public methods: `satisfies Pick<GetUserDetailUseCase, 'execute'>`.
 - Test data comes from the module's testkit, `modules/{d}/testkit/{d}.testkit.ts`, which only that module's tests import. Names shared between test files carry `Test` (`createTestUser`).
 

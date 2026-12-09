@@ -24,6 +24,7 @@ func TestWithdrawUser(t *testing.T) {
 
   When only the inputs change, use a table test whose rows have `name`s that state the case.
 - Contexts come from `t.Context()`.
+- What each test must prove, and which assertions it uses, is in `rules/go/testing.md`.
 
 ## Fakes and test data
 
