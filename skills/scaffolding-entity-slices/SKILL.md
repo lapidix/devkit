@@ -32,7 +32,7 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    4. `domain/` — `{d}.entity.ts` with its `{Verb}{D}Payload` types, and any product value objects (`{name}.vo.ts`)
    5. `constants/{d}.const.ts` when the slice has public constants, and `constants/{d}.message.const.ts` (`{D}_MESSAGES`) for the i18n keys the schema and use cases pass as data
    6. `errors/{d}.errors.ts` for the server errors this domain's use cases will translate
-   7. `schema/{d}.form.schema.ts` (zod) with its `{D}FormValues` type, and list params in `types/`
+   7. `schema/{d}.schema.ts` (zod) with its `{D}FormValues` type, and list params in `types/`
    8. `infrastructure/mapper/{d}.mapper.ts`
    9. `infrastructure/api/{d}.adapter.ts`
    10. `constants/{d}.query-key.const.ts` (React Query)
