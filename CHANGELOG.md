@@ -6,7 +6,7 @@ What changed for projects that use these rules and skills, newest first. Every c
 
 ### Changed
 
-- `frontend/entities.md`: the form schema file is `schema/{d}.schema.ts`; it was `schema/{d}.form.schema.ts`. The `schema/` folder already says what the file is, and an entity has one form schema. `frontend/forms-rhf-zod.md` and `frontend/i18n.md` load on `**/schema/*.schema.ts` instead of `**/*.form.schema.ts`, and `scaffolding-entity-slices` writes `schema/user.schema.ts`. A project renames its `*.form.schema.ts` files and the imports that name them.
+- `frontend/entities.md`: the form schema file is `schema/{d}.schema.ts`; it was `schema/{d}.form.schema.ts`. The `schema/` folder already says what the file is, and an entity has one form schema. `frontend/forms-rhf-zod.md` and `frontend/i18n.md` load on `**/entities/*/schema/*.schema.ts` instead of `**/*.form.schema.ts`, and `scaffolding-entity-slices` writes `schema/user.schema.ts`. A project renames its `*.form.schema.ts` files and the imports that name them.
 
 ## 2026-11-18
 

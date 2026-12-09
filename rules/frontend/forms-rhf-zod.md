@@ -1,7 +1,7 @@
 ---
 paths:
   - "**/*Form*.{ts,tsx}"
-  - "**/schema/*.schema.ts"
+  - "**/entities/*/schema/*.schema.ts"
 ---
 
 # Forms with react-hook-form and zod
