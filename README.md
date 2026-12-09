@@ -180,6 +180,7 @@ This links `~/.claude/rules/git` to the clone, so a `git pull` updates it (`CLAU
 | `setting-up-architecture-checks` | Install or repair architecture checks: dependency-cruiser (`check:arch`) for TypeScript apps and monorepos, `internal/archtest` for Go |
 | `setting-up-pr-checks` | Install or repair the PR check: PR body, size, comment limits and test assertions in CI, with `check-pr.sh` |
 | `writing-pull-requests` | Open a pull request, or write its title and body |
+| `auditing-tests` | Check the tests a project already has against the testing rules, and apply the approved fixes and deletions |
 
 ## Contributing
 
