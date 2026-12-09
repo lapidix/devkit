@@ -7,6 +7,7 @@ What changed for projects that use these rules and skills, newest first. Every c
 ### Added
 
 - Rules `typescript/testing.md` and `go/testing.md`: what a test proves. A test drives a decision with an input and checks the result that depends on it. Not tested: an initial, default or constant value read with no action, a value planted in a fake and read back, an expected value copied from the code. A call is asserted only when it is a command or an adapter's request. TypeScript tests use exact matchers, never `toBeDefined`, `toBeTruthy`, `toBeFalsy`, `not.toBeUndefined` or snapshots. `frontend/testing.md`, `server/testing.md`, `go-server/testing.md` and `go-daemon/testing.md` cite them.
+- Skill `auditing-tests`: checks the tests a project already has against these rules. It reports a verdict per test (keep, fix, delete, or move a features hook's decisions) and changes nothing before approval. It applies fixes, moves and deletions in separate commits, and lowers a coverage threshold only in the deletions commit, naming the deleted tests.
 
 ### Changed
 

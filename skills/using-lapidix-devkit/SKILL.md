@@ -27,6 +27,7 @@ Rules are the conventions; skills are the procedures. A rule the project install
 | Install or repair the PR check in CI | `setting-up-pr-checks` |
 | Copy the rules into a project, or update them | `installing-rules` |
 | Open a pull request | `writing-pull-requests` |
+| Check the tests a project already has against the testing rules | `auditing-tests` |
 
 A change inside an existing slice, module or daemon job needs no skill: read the rules for its topics below.
 
