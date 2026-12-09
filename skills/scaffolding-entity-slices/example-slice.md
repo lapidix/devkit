@@ -276,7 +276,7 @@ describe('createUserAdapter', () => {
     const page = await adapterOn(fetchFn).getList({ pageSize: 20 });
 
     expect(fetchFn.mock.calls[0]?.[0]).toBe('https://api.test/api/users?pageSize=20');
-    expect(page.items[0]?.createdAt).toBe(Date.parse(dto.createdAt));
+    expect(page.items[0]?.createdAt).toBe(1792195200000);
   });
 
   it('puts the id in the path for the detail and the delete', async () => {

@@ -44,6 +44,9 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    g 'as unknown as' '\.test\.tsx?$'                                      # cast instead of satisfies (testing.md)
    g "vi\.mock\( *['\"](@/|\.\.?/)" '\.test\.tsx?$'                        # mocking our own module; add the app's alias (@web/) (testing.md)
    g "globalThis\.fetch *=|stubGlobal\( *['\"]fetch|spyOn\(globalThis, *['\"]fetch" '\.test\.tsx?$'   # a stubbed global fetch; give the shared client a fake fetch (testing.md)
+   g '\.(not\.toBeUndefined|toBeDefined|toBeTruthy|toBeFalsy)\(' '\.test\.tsx?$'   # a matcher that checks nothing exact (typescript/testing.md)
+   g '\.(toMatchSnapshot|toMatchInlineSnapshot|toMatchFileSnapshot|toThrowErrorMatchingSnapshot|toThrowErrorMatchingInlineSnapshot)\(' '\.test\.tsx?$'   # a snapshot (typescript/testing.md)
+   g '(^|[^A-Za-z0-9_$])renderHook *[(<]' '(^|/)features/.*\.test\.tsx?$'   # a features hook rendered in a test; test its plain functions (testing.md)
    printf '%s\n' "$FILES" | grep -v 'env\.config\.ts$' | xargs grep -nE 'process\.env|import\.meta\.env' /dev/null   # env outside env.config.ts (shared.md)
 
    # Expo apps only

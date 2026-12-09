@@ -730,6 +730,50 @@ case_shipped_code_passes() {
   PR_MAX_LINES=100000 expect 0 --base main </dev/null
 }
 
+# test assertions: D5 (typescript/testing.md, frontend/testing.md)
+case_tests_weak_matcher() { repo_init
+  printf 'it("a", () => {\n  expect(f()).toBeTruthy()\n  expect(g()).not.toBeUndefined()\n})\n' | put src/a.test.ts; commit t
+  expect 1 --base main <<'E'
+src/a.test.ts:2: toBeTruthy() passes for values other than the one expected; assert the exact value (typescript/testing.md)
+src/a.test.ts:3: not.toBeUndefined() passes for values other than the one expected; assert the exact value (typescript/testing.md)
+E
+}
+case_tests_snapshot()     { repo_init
+  printf 'it("a", () => {\n  expect(f()).toMatchInlineSnapshot()\n})\n' | put src/a.test.tsx; commit t
+  expect 1 --base main <<'E'
+src/a.test.tsx:2: toMatchInlineSnapshot() accepts whatever the code returns; assert the expected value (typescript/testing.md)
+E
+}
+case_tests_renderhook_features() { repo_init
+  printf 'const { result } = renderHook(() => useUser())\n' | put apps/web/src/features/user/hooks/useUser.test.tsx; commit t
+  expect 1 --base main <<'E'
+apps/web/src/features/user/hooks/useUser.test.tsx:1: renderHook in features; test the hook's decisions as plain functions (frontend/testing.md)
+E
+}
+case_tests_renderhook_shared_ok() { repo_init
+  printf 'const { result } = renderHook(() => useDebounce(1))\n' | put src/shared/libs/useDebounce.test.ts; commit t
+  expect 0 --base main </dev/null
+}
+case_tests_untouched()    { block_base; printf 'it("a", () => {\n  expect(f()).toBeTruthy()\n  expect(g()).toBe(1)\n})\n' | put src/a.test.ts; commit b; block_branch
+  printf 'it("a", () => {\n  expect(f()).toBeTruthy()\n  expect(g()).toBe(2)\n})\n' | put src/a.test.ts; commit t
+  expect 0 --base main </dev/null
+}
+case_tests_rename()       { block_base; printf 'it("a", () => {\n  expect(f()).toBeTruthy()\n})\n' | put src/a.test.ts; commit b; block_branch
+  git -C "$build/repo" mv src/a.test.ts src/b.test.ts; commit mv
+  expect 0 --base main </dev/null
+}
+case_tests_comment_ignored() { repo_init
+  printf '// expect(x).toBeTruthy() hides bugs\n/**\n * expect(x).toMatchSnapshot() either\n */\nit("a", () => {})\n' | put src/a.test.ts; commit t
+  expect 0 --base main </dev/null
+}
+case_tests_not_test_file() { repo_init; printf 'export const ok = expect(f()).toBeTruthy()\n' | put src/a.ts; commit t
+  expect 0 --base main </dev/null
+}
+case_tests_exact_ok()     { repo_init
+  printf 'it("a", () => {\n  expect(f()).toBe(true)\n  expect(g()).toEqual({ a: 1 })\n})\n' | put src/a.test.ts; commit t
+  expect 0 --base main </dev/null
+}
+
 # runner
 
 mkdir -p "$build"

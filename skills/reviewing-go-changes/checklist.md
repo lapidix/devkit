@@ -66,3 +66,4 @@ Apply the sections whose rule files cover the file under review. Each item names
 - Domain, use case and mapper code changed in this diff is tested in the same change — the new function itself, not only its file; database tests cover only what the database decides and use `dbtest`.
 - Tests are in `package …_test` unless they need unexported code, use hand-written fakes with `var _` checks, test data from the module's testkit, and `t.Run` names that state the behavior in English.
 - No `time.Sleep`; unique values come from the random tail of a UUIDv7.
+- Each test drives a decision with an input and checks the result that depends on it. It does not read an initial, default or constant value with no action. It does not check a value a fake returned that the code only forwarded, or an expected value copied from the code. A fake records only commands, and `assert.NotNil` alone checks nothing (`go/testing.md`).

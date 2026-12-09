@@ -2,6 +2,19 @@
 
 What changed for projects that use these rules and skills, newest first. Every commit on `main` is a release (README, "Install"); this file lists the ones that change what a rule or skill asks of a project.
 
+## 2026-12-09
+
+### Added
+
+- Rules `typescript/testing.md` and `go/testing.md`: what a test proves. A test drives a decision with an input and checks the result that depends on it. Not tested: an initial, default or constant value read with no action, a value planted in a fake and read back, an expected value copied from the code. A call is asserted only when it is a command or an adapter's request. TypeScript tests use exact matchers, never `toBeDefined`, `toBeTruthy`, `toBeFalsy`, `not.toBeUndefined` or snapshots. `frontend/testing.md`, `server/testing.md`, `go-server/testing.md` and `go-daemon/testing.md` cite them.
+
+### Changed
+
+- `check-pr.sh` (`setting-up-pr-checks`) blocks those matchers, the five snapshot matchers, and `renderHook` in test files under `features/`, on the lines a PR adds to TypeScript test files. A project that runs the check copies the new script, and `typescript/testing.md` (with `frontend/testing.md` in a React app) if it lacks them.
+- `frontend/testing.md`: a features hook is never rendered in a test with `renderHook`; its decisions are tested as the plain functions beside it.
+- `go/conventions.md` enables testifylint in `.golangci.yml`. Its default checkers reject useless and loose testify assertions, and `assert.NoError` where the test cannot go on (`require-error`). A project adds the line; its tests may need `require` instead of `assert` for errors.
+- `reviewing-frontend-changes`, `reviewing-server-changes`, `reviewing-go-changes` and `reviewing-go-daemon-changes` check the same in review.
+
 ## 2026-12-04
 
 ### Changed

@@ -111,3 +111,4 @@ Apply the sections whose rule files cover the file under review. Each item names
 
 - Code that makes decisions in a "Yes" row of the testing table (entity behavior, value objects, mapper, schema, adapter, use cases, hook decisions, `shared/libs`) has tests in the same change.
 - Tests sit beside the source, are named after the behavior in English, inject fakes through arguments typed with `satisfies`, and take data from the testkit.
+- Each test drives a decision with an input and checks the result that depends on it. It does not read an initial, default or constant value with no action. It does not check a value a fake returned that the code only forwarded, or an expected value copied from the code. A call is asserted only when it is a command or an adapter's request (`typescript/testing.md`). A features hook is not rendered with `renderHook`.

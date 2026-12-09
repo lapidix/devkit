@@ -54,7 +54,7 @@ A change inside an existing slice, module or daemon job needs no skill: read the
 | Web APIs React Native lacks, native modules | `frontend-native/runtime.md` |
 | `EXPO_PUBLIC_*` and env files in an Expo app | `frontend-native/env.md` |
 | Config plugins, prebuild, `expo install`, checking the bundle | `frontend-native/build.md` |
-| Tests | `frontend/testing.md`, with `frontend-web/testing.md` or `frontend-native/testing.md` |
+| Tests | `frontend/testing.md`, with `frontend-web/testing.md` or `frontend-native/testing.md`; what each test proves in `typescript/testing.md` |
 
 **Servers**: `api/contract.md` is the HTTP contract both follow.
 
@@ -66,7 +66,7 @@ A change inside an existing slice, module or daemon job needs no skill: read the
 | Controllers or handlers, request and response DTOs, repositories and mappers, database errors turned into domain errors, external APIs | `server/adapters.md` | `go-server/adapters.md` |
 | Response format, statuses, errors, auth, routes | `api/contract.md`, `server/http-api.md` | `api/contract.md`, `go-server/http.md` |
 | Config, logging, health, metrics | `server/runtime.md` | `go-server/runtime.md` |
-| Tests | `server/testing.md` | `go-server/testing.md` |
+| Tests | `server/testing.md`, `typescript/testing.md` | `go-server/testing.md`, `go/testing.md` |
 | Framework wiring | `server/nestjs.md` | |
 | Language conventions | `typescript/conventions.md` | `go/conventions.md`, `go/concurrency.md`, `go/tooling.md` |
 
@@ -79,7 +79,7 @@ A change inside an existing slice, module or daemon job needs no skill: read the
 | `Run(ctx)`, periodic jobs, work limits, shutdown, giving up | `go-daemon/lifecycle.md` |
 | Dialing, registering, streams, heartbeats, reconnecting | `go-daemon/outbound.md` |
 | Running child processes | `go-daemon/subprocess.md` |
-| Tests | `go-daemon/testing.md` |
+| Tests | `go-daemon/testing.md`, `go/testing.md` |
 | The protobuf contract with the server | `go-daemon/contract.md` |
 | Versions, release binaries, handing the binary over | `go-daemon/release.md` |
 

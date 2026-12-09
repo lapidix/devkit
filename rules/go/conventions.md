@@ -32,6 +32,7 @@ linters:
     - ireturn # constructors return concrete types
     - sloglint
     - forbidigo
+    - testifylint # testify assertions that check nothing or check loosely (rules/go/testing.md)
   settings:
     revive:
       rules: # the default set without the rules that demand comments, and without unused-parameter, which flags every interface method that ignores an argument

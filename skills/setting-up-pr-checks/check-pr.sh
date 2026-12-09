@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Checks a pull request body and diff against rules/git/pull-request.md and the comment rules in
-# rules/{go,typescript,database}/conventions.md; prints violations only. Exit 1 on blocking ones.
+# Checks a pull request body and diff against rules/git/pull-request.md, the comment rules in
+# rules/{go,typescript,database}/conventions.md and the assertion rules in rules/typescript/testing.md;
+# prints violations only. Exit 1 on blocking ones.
 # Usage: bash scripts/check-pr.sh --base <ref> [--body <file>] [--no-diff]
 set -euo pipefail
 
@@ -574,11 +575,58 @@ check_ratio() {
   failed=1
 }
 
-# D1 to D4: size, comment blocks, comment share, long sentences in comments.
+# tests_awk PATH FEATURES DIFF: reads the hunks of `git diff -U0` and prints a D5 violation for each
+# added line, outside a comment, that uses a matcher which checks nothing exact, a snapshot, or
+# (when FEATURES is 1) renderHook.
+tests_awk() {
+  awk -v path="$1" -v features="$2" '
+    /^@@ / { split($3, a, ","); line = substr(a[1], 2) + 0; inhunk = 1; next }
+    !inhunk || !/^\+/ { next }
+    {
+      t = substr($0, 2)
+      if (t !~ /^[ \t]*(\/\/|\/\*|\*)/) {
+        if (match(t, /\.(not\.toBeUndefined|toBeDefined|toBeTruthy|toBeFalsy)\(/))
+          print path ":" line ": " substr(t, RSTART + 1, RLENGTH - 2) "() passes for values other than the one expected; assert the exact value (typescript/testing.md)"
+        if (match(t, /\.(toMatchSnapshot|toMatchInlineSnapshot|toMatchFileSnapshot|toThrowErrorMatchingSnapshot|toThrowErrorMatchingInlineSnapshot)\(/))
+          print path ":" line ": " substr(t, RSTART + 1, RLENGTH - 2) "() accepts whatever the code returns; assert the expected value (typescript/testing.md)"
+        if (features && t ~ /(^|[^A-Za-z0-9_$])renderHook[ \t]*[(<]/)
+          print path ":" line ": renderHook in features; test the hook'"'"'s decisions as plain functions (frontend/testing.md)"
+      }
+      line++
+    }
+  ' "$3"
+}
+
+# D5 (blocking): matchers that check nothing exact, snapshots, and renderHook under features/, on the
+# added lines of TypeScript test files, outside generated files.
+check_tests() {
+  local status path old features out d5=""
+  while IFS= read -r -d '' status; do
+    IFS= read -r -d '' path
+    old=$path
+    case $status in R*) IFS= read -r -d '' path ;; esac
+    case $path in
+      *.test.ts | *.test.tsx | *.test.mts | *.test.cts | *.test.js | *.test.jsx) ;;
+      *) continue ;;
+    esac
+    ! is_generated "$path" || continue
+    case /$path in */features/*) features=1 ;; *) features=0 ;; esac
+    out=$(tests_awk "$path" "$features" \
+      <(git -C "$root" diff -U0 -M --no-ext-diff --no-color "$base"...HEAD -- ":(literal)$old" ":(literal)$path"))
+    [ -z "$out" ] || d5="$d5${d5:+$'\n'}$out"
+  done < <(git -C "$root" diff --name-status -z -M --diff-filter=AMR "$base"...HEAD)
+  if [ -n "$d5" ]; then
+    printf '%s\n' "$d5"
+    failed=1
+  fi
+}
+
+# D1 to D5: size, comment blocks, comment share, long sentences in comments, test assertions.
 check_diff() {
   check_size
   check_comments
   check_ratio
+  check_tests
   [ -z "$comment_warnings" ] || printf '%s\n' "$comment_warnings"
 }
 

@@ -21,7 +21,7 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    `--relative` keeps the paths relative to the app's folder in a monorepo. When the user names files or a folder instead, use those. Of the database rules, apply `conventions.md`, the engine's file and the project's tool file only: `postgres.md` and `sqlc.md`, or `mongodb.md` and `mongo-go-driver.md`. Done when every file in `FILES` and `DB_FILES` has its rule files listed.
 
 2. **Tools.** Record each command and its result; a check that cannot run goes in the report with the reason.
-   - `make lint`. golangci-lint already covers formatting, imports, `%v` wrapping, logging calls, contexts stored in structs and interface returns, so the greps below skip those.
+   - `make lint`. golangci-lint already covers formatting, imports, `%v` wrapping, logging calls, contexts stored in structs, interface returns and testify assertions (testifylint), so the greps below skip those.
    - `make test`, which includes `internal/archtest`, with `TEST_DATABASE_URL` set when a database is available. List the tests that were skipped (`go test -v ./... 2>&1 | grep -- '--- SKIP'`) and report them under "not checked".
    - `make generate` then `git diff --exit-code`, and `go mod tidy` then `git diff --exit-code` (and the same in `tools/`). Run them on a clean tree and restore it afterwards (`git checkout -- .`). A failing `make generate` is itself a finding: the queries and the migrations disagree.
    - `make vuln`.

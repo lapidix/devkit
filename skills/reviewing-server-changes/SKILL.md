@@ -46,6 +46,8 @@ The rule files named here are in the project's `.claude/rules/{area}/` (`rules/f
    g 'export \*' '/modules/[^/]+/index\.ts$'                                 # the public API is an explicit list (architecture.md)
    g "\bfetch\(|from ['\"]axios" '/modules/'                                   # an external API called without its arthron client (adapters.md)
    g "globalThis\.fetch *=|stubGlobal\( *['\"]fetch|spyOn\(globalThis, *['\"]fetch" '\.test\.ts$'   # a stubbed global fetch; pass a fake fetch to the client (testing.md)
+   g '\.(not\.toBeUndefined|toBeDefined|toBeTruthy|toBeFalsy)\(' '\.test\.ts$'   # a matcher that checks nothing exact (typescript/testing.md)
+   g '\.(toMatchSnapshot|toMatchInlineSnapshot|toMatchFileSnapshot|toThrowErrorMatchingSnapshot|toThrowErrorMatchingInlineSnapshot)\(' '\.test\.ts$'   # a snapshot (typescript/testing.md)
    printf '%s\n' "$FILES" | grep -E '(^|/)src/infrastructure/http/[^/]+\.client\.ts$' |
      while read -r f; do grep -q 'timeout(' "$f" || echo "$f: no timeout()"; done   # an external client without a timeout (adapters.md)
    printf '%s\n' "$FILES" | grep -v 'env\.config\.ts$' | xargs grep -nE 'process\.env' /dev/null   # environment read outside env.config.ts (runtime.md)

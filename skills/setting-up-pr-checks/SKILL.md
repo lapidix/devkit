@@ -1,11 +1,11 @@
 ---
 name: setting-up-pr-checks
-description: Use when adding or repairing the pull request check (check-pr.sh) in a project's CI, or when PR size, PR body or comment rules are not enforced by any tool.
+description: Use when adding or repairing the pull request check (check-pr.sh) in a project's CI, or when PR size, PR body, comment or test assertion rules are not enforced by any tool.
 ---
 
 # Setting up PR checks
 
-`check-pr.sh` in this folder enforces `rules/git/pull-request.md` (the template headers, the section limits, the backtick references, `## Size`) and the Comments sections of `rules/go/conventions.md`, `rules/typescript/conventions.md` and `rules/database/conventions.md` (a block of at most three lines, comments at most half of the added code lines). It prints one line per violation and exits 1 when one blocks the merge. A GitHub Actions job runs it on every pull request.
+`check-pr.sh` in this folder enforces `rules/git/pull-request.md` (the template headers, the section limits, the backtick references, `## Size`) and the Comments sections of `rules/go/conventions.md`, `rules/typescript/conventions.md` and `rules/database/conventions.md` (a block of at most three lines, comments at most half of the added code lines). It also enforces the assertions of `rules/typescript/testing.md` and `rules/frontend/testing.md` on the lines a PR adds to TypeScript test files: no `toBeDefined`, `toBeTruthy` or `toBeFalsy`, no snapshots, no `renderHook` under `features/`. It prints one line per violation and exits 1 when one blocks the merge. A GitHub Actions job runs it on every pull request.
 
 The rule files named here are in the project's `.claude/rules/{area}/`. When the project lacks one, read the copy that ships with this skill, in the `rules/` folder two levels above this skill's folder, and say in your report that the project does not have it. Find `scripts/` the same way: the project's own first, then `scripts/` two levels above this folder.
 
@@ -22,7 +22,8 @@ The rule files named here are in the project's `.claude/rules/{area}/`. When the
 2. **Install.**
    - Copy `check-pr.sh` to `scripts/check-pr.sh`.
    - A project without `.github/PULL_REQUEST_TEMPLATE.md` gets one from the template in `rules/git/pull-request.md` (`## Body`). Without a template GitHub opens PRs with an empty body, and the author has no list of the headers the check requires.
-   - Copy the rule the check cites: `bash scripts/copy-rules.sh <project> git/pull-request`. When step 1 found `--agents-md` in use, the flag goes before `<project>`: `bash scripts/copy-rules.sh --agents-md <project> git/pull-request`. Only this file: the check is a team rule once CI enforces it, so teammates and their agents must be able to read what it requires, and the violation messages name this file. `git/commit.md` stays a personal format and is not copied. Find `copy-rules.sh` in the project's `scripts/`, else two levels above this folder.
+   - Copy the rule the check cites: `bash scripts/copy-rules.sh <project> git/pull-request`. When step 1 found `--agents-md` in use, the flag goes before `<project>`: `bash scripts/copy-rules.sh --agents-md <project> git/pull-request`. Only this file from `git/`: the check is a team rule once CI enforces it, so teammates and their agents must be able to read what it requires, and the violation messages name this file. `git/commit.md` stays a personal format and is not copied. Find `copy-rules.sh` in the project's `scripts/`, else two levels above this folder.
+   - The diff checks also name `typescript/testing.md`, and `frontend/testing.md` in a React app. A TypeScript project that lacks one copies it the same way (`typescript/testing`, `frontend/testing`), so each message points at a file the team has.
    - Create `.github/pr-checks.env` only when step 1 found other limits: one `PR_NAME=number` per line, names as in `defaults` at the top of `check-pr.sh`. The file is parsed, never sourced, and an unknown name exits 2.
 
    Done when `scripts/check-pr.sh` exists, `.claude/rules/git/pull-request.md` exists, the template exists, and `.github/pr-checks.env` exists only if the limits differ.
@@ -82,6 +83,7 @@ The rule files named here are in the project's `.claude/rules/{area}/`. When the
    - a source file with a four-line comment block (`// a` to `// d`), committed on a scratch branch → a `PR:`-prefixed or file-located comment-block line ending in the language's `conventions.md`
    - a body file without the `## Notes` header → a `missing section` line ending in `git/pull-request.md`
    - a body file naming `` `WithdrawUser` ``, which the repository does not contain → a line saying `` `WithdrawUser` `` is not in the repository
+   - in a TypeScript project, a test file with `expect(1).toBeTruthy()`, committed on a scratch branch → a `toBeTruthy()` line ending in `typescript/testing.md`
 
    Done when the check passes on the real branch (or every remaining violation is in your report), each temporary input fails with its rule, and no temporary file or scratch commit is left.
 

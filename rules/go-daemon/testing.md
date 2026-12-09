@@ -11,6 +11,7 @@ A daemon's goroutines, its server and its clock are what its tests must control.
 - The function names the subject; each behavior is a `t.Run` whose name, an English sentence, states what must hold. Contexts come from `t.Context()`.
 - Fakes are written by hand in the test files that use them, each with `var _ Sender = (*fakeSender)(nil)` so a changed interface breaks the build; no mock generators.
 - CI runs `go test -race -shuffle=on ./...`. No `time.Sleep` to wait: a test polls with `require.Eventually`.
+- What each test must prove, and which assertions it uses, is in `rules/go/testing.md`.
 
 ## Leaked goroutines
 
