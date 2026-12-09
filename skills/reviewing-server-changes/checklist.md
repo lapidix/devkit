@@ -66,6 +66,7 @@ Apply the sections whose rule files cover the file under review. Each item names
 - Aggregates, value objects, use cases, mappers and the shared HTTP pieces changed in this diff have a test file beside them in the same change.
 - Repository tests exist only for database-specific behavior and run against a real database; no test asserts a mocked ORM's arguments.
 - Use case tests construct the use case with fake ports typed with `satisfies`; test data comes from the module's testkit; names are English sentences that state the behavior.
+- Each test drives a decision with an input and checks the result that depends on it: no initial, default or constant value read with no action, no value planted in a fake and read back, no expected value copied from the code. A call is asserted only when it is a command (`typescript/testing.md`).
 
 ## NestJS (`nestjs.md`)
 

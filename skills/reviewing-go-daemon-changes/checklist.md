@@ -64,3 +64,4 @@ Apply the sections whose rule files cover the file under review. Each item names
 - Every package that starts goroutines checks for leaks with goleak; every test that starts `Run` stops it and waits for it in its cleanup.
 - Connections are tested against a fake server over `bufconn`; a periodic job through a ticks channel; a runner with real processes.
 - Code changed in this diff that makes a decision is tested in the same change, with `t.Run` names that state the behavior in English, `require.Eventually` and `assert.Never` instead of `time.Sleep`.
+- Each test drives a decision with an input and checks the result that depends on it: no initial, default or constant value read with no action, no value planted in a fake and read back, no expected value copied from the code. A fake records only commands, and `assert.NotNil` alone checks nothing (`go/testing.md`).
